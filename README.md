@@ -4,6 +4,10 @@ A local, dark, Wazuh-style operations dashboard for your own software projects, 
 grounded project analyst and your local Ollama models in an Idea Bank. It runs on your PC as a
 desktop app: one shortcut starts Docker, Ollama and the dashboard, and opens it in its own window.
 
+> **Status:** a cleaned-up public release of a personal tool. It is complete and runs on its own
+> (the desktop launcher and installer are for Windows; on other systems run `uv run homedash serve`).
+> Provided as-is, with no support promised.
+
 | Page | What it does |
 |---|---|
 | Overview | Live status of every registered project (version, roadmap progress, git state, running services, tasks), Claude recommendations with evidence, activity feed |
