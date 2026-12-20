@@ -1,0 +1,61 @@
+# Home Dashboard: project registry (the allowlist).
+# The dashboard can only start/stop what is declared here. Paths are on the machine that runs
+# the backend. Processes run without a shell; argv[0] must be uv, py, python, npm, node or just.
+# The two entries below are EXAMPLES: replace them with your own projects.
+projects:
+  - id: my-api
+    name: My API
+    description: >-
+      Example Python web service with a database in Docker. Shows compose services,
+      a host process with a health check, and experiment results stored in SQLite.
+    path: 'C:\Users\<you>\projects\my-api'
+    repo_url: https://github.com/<you>/my-api
+    version_file: pyproject.toml
+    stack: [Python 3.12, uv, FastAPI, PostgreSQL, Docker]
+    compose:
+      file: docker-compose.yml
+      services: [db]
+    processes:
+      - id: app
+        label: API server
+        argv: [uv, run, uvicorn, app.main:app, --port, "8001"]
+        port: 8001
+        health_url: http://127.0.0.1:8001/health
+        web_url: http://127.0.0.1:8001/docs
+        requires: [db]
+    links:
+      - {label: API docs, url: "http://127.0.0.1:8001/docs"}
+    experiments:
+      # A results.sqlite with `runs` and `trials` tables (see backend/tests/conftest.py)
+      - {adapter: sqlite_trials, path: results/results.sqlite}
+    context:
+      include: [README.md, "docs/**/*.md", pyproject.toml, docker-compose.yml,
+                "app/**/*.py", "tests/*.py", ".github/workflows/*.yml"]
+      pinned: [README.md, docs/ROADMAP.md]
+      roadmap: docs/ROADMAP.md
+    related: [my-web]
+
+  - id: my-web
+    name: My Web App
+    description: >-
+      Example front end run with npm. Shows a process without containers and
+      experiment results stored as one folder per run.
+    path: 'C:\Users\<you>\projects\my-web'
+    repo_url: https://github.com/<you>/my-web
+    version_file: package.json
+    stack: [TypeScript, React, Vite]
+    processes:
+      - id: dev
+        label: Dev server
+        argv: [npm, run, dev]
+        port: 5174
+        health_url: http://127.0.0.1:5174/
+        web_url: http://127.0.0.1:5174/
+    experiments:
+      # results/<run_id>/ with manifest.json, trials.jsonl and summary.md
+      - {adapter: run_folders, path: results}
+    context:
+      include: [README.md, "docs/**/*.md", package.json, "src/**/*.ts*"]
+      pinned: [README.md]
+      roadmap: null
+    related: [my-api]

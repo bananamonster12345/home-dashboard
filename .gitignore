@@ -1,0 +1,26 @@
+# secrets and local state
+.env
+.env.*
+!.env.example
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# node
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
